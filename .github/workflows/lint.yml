@@ -41,6 +41,9 @@ jobs:
     - name: Check function doc comments
       run: mise run doc-check
 
+    - name: Validate hk config
+      run: hk validate
+
   verify-lockfile:
     runs-on: ubuntu-latest
     env:
