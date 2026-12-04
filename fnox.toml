@@ -1,0 +1,4 @@
+[secrets]
+# Mod portal API key for running factorix portal commands locally (e.g. `factorix mod edit`).
+# Releases from CI use the `release` environment secret instead.
+FACTORIO_API_KEY = { value = "FACTORIO_API_KEY/credential" }

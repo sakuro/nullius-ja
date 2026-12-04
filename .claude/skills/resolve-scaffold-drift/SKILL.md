@@ -76,7 +76,8 @@ Create a TODO per numbered step.
    - `mise.toml` `[hooks].postinstall` — the `luarocks install --local busted`
      array element, and the `# busted:` comment line.
    - `.github/renovate.json` `customManagers` — the `lunarmodules/busted` regex
-     manager.
+     manager. Delete its lines as text; re-serializing the file (e.g. with `jq`)
+     expands the scaffold's inline arrays, and later syncs then conflict.
    - `AGENTS.md` — the `## Tests` section. A section the scaffold adds next to it
      makes the mod's earlier removal conflict; keep the new section and leave
      `## Tests` out.

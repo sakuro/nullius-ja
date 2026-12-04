@@ -28,6 +28,13 @@ hooks {
       }
     }
   }
+  ["post-merge"] {
+    steps {
+      ["mise-install"] {
+        check = "mise install"
+      }
+    }
+  }
   ["pre-push"] {
     steps {
       ["case-conflict"] = Builtins.check_case_conflict

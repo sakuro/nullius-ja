@@ -38,4 +38,5 @@ tools/doc_check_fixtures
 .claude/skills/factorio-portal-description
 .claude/skills/factorio-rcon-eval
 .claude/skills/resolve-scaffold-drift
+fnox.toml
 .scaffold-sync.paths
