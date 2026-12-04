@@ -7,7 +7,7 @@ This project manages its toolchain with [mise](https://mise.jdx.dev/). After clo
 1. `mise trust`. `mise.toml` defines `[env]` and `[hooks]`, which mise applies only for trusted configs.
 2. `mise install` installs the pinned tools. Its `postinstall` hook then runs `hk install` to register this repository's Git hooks, and installs `luacheck` for static analysis.
 
-Review `hk.pkl` and the `git-hooks` package it imports before running the above: `hk install` configures hooks that execute on every commit and push. They enforce, among other things, that commit subjects start with a GitHub `:emoji:` code.
+Review `hk.pkl` and the `git-hooks` package it imports before running the above: `hk install` configures hooks that execute on every commit and push, and run `mise install` after `git pull` or `git merge`. They enforce, among other things, that commit subjects start with a GitHub `:emoji:` code.
 
 Then `mise run format` formats Lua code, `mise run lint` runs `luacheck`, and `mise tasks ls -l` lists this project's tasks (`-l` drops tasks inherited from mise's global config).
 
