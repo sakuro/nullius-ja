@@ -50,7 +50,7 @@ jobs:
         echo "✅ Version consistency verified: $FILE_VERSION"
 
     - name: Setup mise
-      uses: jdx/mise-action@v5.5.0
+      uses: jdx/mise-action@v5.6.0
 
     - name: Build and upload mod to Factorio mod portal
       env:
