@@ -153,12 +153,13 @@ repo was last synced to.
   has other changes, those are merged and the versions stay as this repo has them.
 - An automated (CI) drift PR cannot carry other changes under
   `.github/workflows/**` (`GITHUB_TOKEN` has no `workflows` permission) or any
-  change under `.claude/**` (the CI agent's sandbox blocks writes there). The PR
+  change under `.claude/**` (those files steer the agent, so they are applied
+  only with a person involved). The PR
   body's "Held back" section has a diff for each; the baseline is *not* bumped
   and the job keeps reporting drift until they are applied by hand (a direct
   commit or a small PR). Then set `.scaffold-sync.json` `commit` to the head SHA
   in the compare link and `synced_at` to the current UTC time. (Running
-  `/resolve-scaffold-drift` locally in Claude Code has neither limit and applies
+  `/resolve-scaffold-drift` locally in Claude Code holds back neither and applies
   everything except `PIN` files.)
 - The PR leaves `changelog.txt` alone because tracked paths are `export-ignore`d
   development infrastructure.
