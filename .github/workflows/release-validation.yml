@@ -110,7 +110,7 @@ jobs:
         fi
 
     - name: Setup mise
-      uses: jdx/mise-action@v5.5.0
+      uses: jdx/mise-action@v5.6.0
 
     - name: Validate changelog.txt format
       run: factorix mod changelog check --release
