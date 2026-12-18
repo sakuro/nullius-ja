@@ -87,20 +87,21 @@ Create a TODO per numbered step.
    merge preserves that removal, so copy any that are missing from the scaffold.
    `git add` the results.
 
-7. **Hold back paths this run cannot apply.** Two path classes can't be carried
-   by an automated (CI) run:
+7. **Hold back paths an automated run must not apply.** An automated (CI) run
+   holds back two path classes:
    - **`.github/workflows/**`** — `git push` by `GITHUB_TOKEN` is rejected
      ("without `workflows` permission" — a `GITHUB_TOKEN` cannot be granted it).
      The merged result is staged but unpushable.
-   - **`.claude/**`** — the CI agent's own sandbox denies writes there, so
-     `merge.sh` / a manual conflict edit could not produce the merged result in
-     the first place. (A local `/resolve-scaffold-drift` run is not sandboxed and
-     has none of these limits.)
+   - **`.claude/**`** — these files steer the agent itself, so an unattended run
+     never carries them. Hold them back even when `merge.sh` wrote and staged the
+     result and a push would succeed.
+
+   A local `/resolve-scaffold-drift` run holds back neither.
 
    For each affected path:
-   - Work out the intended change: for a staged workflow file,
-     `git --no-pager diff --cached -- <path>`; for a `.claude/**` path the run
-     couldn't write, diff this repo's version against the scaffold's,
+   - Work out the intended change: for a staged file,
+     `git --no-pager diff --cached -- <path>`; for a path the run couldn't write
+     or left in conflict, diff this repo's version against the scaffold's,
      `git --no-pager diff --no-index <path> <clone>/<path>` (resolve conflicts
      the same way step 5 would — usually the scaffold's version).
    - Revert / leave it unchanged locally: `git restore --staged --worktree -- <path>`.
